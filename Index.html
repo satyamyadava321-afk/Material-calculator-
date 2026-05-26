@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>National Material Estimation Portal</title>
+    <style>
+        /* ─── CORPORATE INSTITUTIONAL STYLING ─── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            background-color: #f4f6f9; 
+            color: #212529; 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            line-height: 1.5;
+        }
+        .gov-bar {
+            background-color: #0f2942;
+            color: #ffffff;
+            font-size: 11px;
+            padding: 8px 16px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            border-bottom: 3px solid #d97706;
+            text-transform: uppercase;
+        }
+        .header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #dee2e6;
+            padding: 20px 16px;
+        }
+        .header h1 { font-size: 22px; font-weight: 700; color: #0f2942; }
+        .header p { color: #6c757d; font-size: 12px; margin-top: 2px; }
+        
+        .tabs {
+            display: flex;
+            background: #ffffff;
+            border-bottom: 1px solid #dee2e6;
+            overflow-x: auto;
+        }
+        .tab {
+            padding: 12px 16px;
+            border: none;
+            background: none;
+            font-size: 13px;
+            font-weight: 600;
+            color: #495057;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .tab.active {
+            color: #0f2942;
+            border-bottom: 3px solid #0f2942;
+            background: #f8f9fa;
+        }
+
+        .content { padding: 16px; max-width: 1200px; margin: 0 auto; }
+        .module-panel { display: none; }
+        .module-panel.active { display: block; }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        .card-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #0f2942;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #dee2e6;
+            padding-bottom: 6px;
+        }
+        .info-tag {
+            display: inline-block;
+            background: #e7f1ff;
+            color: #052c65;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 3px;
+            margin-bottom: 12px;
+        }
+
+        label { display: block; font-size: 11px; font-weight: 700; color: #495057; margin-bottom: 4px; text-transform: uppercase; }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 14px;
+            margin-bottom: 12px;
+            background: #ffffff;
+        }
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #0f2942;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        .btn:hover { background: #163b5f; }
+
+        .result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+        .result-item { background: #f8f9fa; border: 1px solid #dee2e6; padding: 10px; border-radius: 4px; }
+        .result-label { font-size: 10px; font-weight: 700; color: #6c757d; text-transform: uppercase; }
+        .result-value { font-size: 16px; font-weight: 700; color: #212529; margin-top: 2px; }
+        .result-highlight { background: #fffbeb; border-left: 3px solid #d97706; }
+        .result-highlight .result-value { color: #b45309; }
+
+        .summary-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+        .summary-table th { text-align: left; font-size: 11px; padding: 8px; background: #f8f9fa; border-bottom: 2px solid #dee2e6; }
+        .summary-table td { padding: 10px 8px; font-size: 13px; border-bottom: 1px solid #dee2e6; }
+        
+        .val-step { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #dee2e6; }
+        .val-num { background: #0f2942; color: white; min-width: 20px; height: 20px; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; }
+        .val-text { font-size: 12px; color: #495057; }
+    </style>
+</head>
+<body>
+
+    <div class="gov-bar">National Quantity Surveying Database Portal • Technical Verification Protocol</div>
+    
+    <div class="header">
+        <h1>Material Quantity Surveying Engine</h1>
+        <p>Official Structural Estimation Resource • Compliant with Indian Standard Engineering Guidelines</p>
+    </div>
+
+    <div class="tabs">
+        <button class="tab active" onclick="switchTab(0)">01 Concrete</button>
+        <button class="tab" onclick="switchTab(1)">02 Steel</button>
+        <button class="tab" onclick="switchTab(2)">03 Masonry</button>
+        <button class="tab" onclick="switchTab(3)">04 Manifest</button>
+    </div>
+
+    <div class="content">
+        <div id="module-0" class="module-panel active">
+            <div class="card">
+                <div class="card-title">Module 01: Concrete Estimation</div>
+                <div class="info-tag">Standards: IS 456:2000 · IS 10262:2019</div>
+                
+                <label>Concrete Grade Mix</label>
+                <select id="concrete-grade">
+                    <option value="M15">M15 (1 : 2 : 4)</option>
+                    <option value="M20" selected>M20 (1 : 1.5 : 3)</option>
+                    <option value="M25">M25 (1 : 1 : 2)</option>
+                    <option value="M30">M30 (1 : 0.75 : 1.5)</option>
+                </select>
+
+                <label>Net Concrete Volume (m³)</label>
+                <input type="number" id="concrete-vol" placeholder="e.g. 10" min="0" step="0.1">
+                
+                <button class="btn" onclick="runConcrete()">Compute Quantities</button>
+
+                <div class="result-grid" id="concrete-results"></div>
+            </div>
+        </div>
+
+        <div id="module-1" class="module-panel">
+            <div class="card">
+                <div class="card-title">Module 02: Structural Steel</div>
+                <div class="info-tag">Standard: IS 456:2000</div>
+
+                <label>Structural Element Type</label>
+                <select id="steel-member" onchange="updateSteelLabel()">
+                    <option value="Slab">Slab (0.7% - 1.0%)</option>
+                    <option value="Beam">Beam (1.0% - 2.0%)</option>
+                    <option value="Column">Column (1.0% - 5.0%)</option>
+                    <option value="Footing">Footing (0.5% - 0.8%)</option>
+                </select>
+
+                <label>Structural Concrete Volume (m³)</label>
+                <input type="number" id="steel-vol" placeholder="e.g. 5" min="0" step="0.1">
+
+                <label>Reinforcement Ratio Factor</label>
+                <select id="steel-pct">
+                    <option value="min">Minimum Boundary</option>
+                    <option value="mid" selected>Mean Distribution Target</option>
+                    <option value="max">Maximum Boundary</option>
+                </select>
+
+                <button class="btn" onclick="runSteel()">Compute Tonnage</button>
+
+                <div class="result-grid" id="steel-results"></div>
+            </div>
+        </div>
+
+        <div id="module-2" class="module-panel">
+            <div class="card">
+                <div class="card-title">Module 03: Masonry & Mortar</div>
+                <div class="info-tag">Standard: IS 1905:1987</div>
+
+                <label>Brick Dimension Standard</label>
+                <select id="brick-type">
+                    <option value="Modular">Modular (190×90×90 mm)</option>
+                    <option value="Traditional">Traditional (230×115×75 mm)</option>
+                </select>
+
+                <label>Mortar Blend Ratio</label>
+                <select id="mortar-ratio">
+                    <option value="1:3">1:3</option>
+                    <option value="1:4">1:4</option>
+                    <option value="1:5">1:5</option>
+                    <option value="1:6" selected>1:6</option>
+                </select>
+
+                <div style="display: flex; gap: 8px;">
+                    <div>
+                        <label>Length (m)</label>
+                        <input type="number" id="brick-l" placeholder="L">
+                    </div>
+                    <div>
+                        <label>Thick (m)</label>
+                        <input type="number" id="brick-w" placeholder="W">
+                    </div>
+                    <div>
+                        <label>Height (m)</label>
+                        <input type="number" id="brick-h" placeholder="H">
+                    </div>
+                </div>
+
+                <button class="btn" onclick="runBrick()">Compute Masonry</button>
+
+                <div class="result-grid" id="brick-results"></div>
+            </div>
+        </div>
+
+        <div id="module-3" class="module-panel">
+            <div class="card">
+                <div class="card-title">Module 04: Consolidated Material Manifest</div>
+                <table class="summary-table">
+                    <thead>
+                        <tr>
+                          <th>Material Item</th>
+                          <th>Net Quantity</th>
+                        </tr>
+                    </thead>
+                    <tbody id="manifest-table-body">
+                        <tr><td colspan="2" style="text-align:center; color:#6c757d;">No active calculations run yet.</td></tr>
+                    </tbody>
+                </table>
+
+                <div style="font-size: 12px; font-weight:700; color:#6c757d; margin-top:20px; text-transform:uppercase;">Institutional Field Compliance Protocols</div>
+                <div class="val-step">
+                    <div class="val-num">01</div>
+                    <div class="val-text"><strong>Cement Matrix Verification:</strong> Nominal mix layer weights must strictly adhere to IS 456 regulatory bounds.</div>
+                </div>
+                <div class="val-step">
+                    <div class="val-num">02</div>
+                    <div class="val-text"><strong>Slump Consistency Audits (IS 1199):</strong> Mix properties must verify target workability indices before site placement.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables to store calculation states
+        let globalResults = { concrete: null, steel: null, brick: null };
+
+        const MIX_RATIOS = {
+            M15: { ratio: [1, 2, 4], wc: 0.60 },
+            M20: { ratio: [1, 1.5, 3], wc: 0.55 },
+            M25: { ratio: [1, 1, 2], wc: 0.50 },
+            M30: { ratio: [1, 0.75, 1.5], wc: 0.45 }
+        };
+
+        const STEEL_RANGES = {
+            Slab: { min: 0.007, max: 0.010 },
+            Beam: { min: 0.010, max: 0.020 },
+            Column: { min: 0.010, max: 0.050 },
+            Footing: { min: 0.005, max: 0.008 }
+        };
+
+        function switchTab(index) {
+            document.querySelectorAll('.tab').forEach((t, i) => {
+                t.classList.toggle('active', i === index);
+            });
+            document.querySelectorAll('.module-panel').forEach((p, i) => {
+                p.classList.toggle('active', i === index);
+            });
+            if(index === 3) updateManifest();
+        }
+
+        function runConcrete() {
+            const grade = document.getElementById('concrete-grade').value;
+            const vol = parseFloat(document.getElementById('concrete-vol').value);
+            if (!vol || vol <= 0) return;
+
+            const config = MIX_RATIOS[grade];
+            const sum = config.ratio[0] + config.ratio[1] + config.ratio[2];
+            const dryVol = vol * 1.54;
+
+            const cementKg = ((config.ratio[0] / sum) * dryVol) * 1440;
+            const cementBags = cementKg / 50;
+            const sandM3 = (config.ratio[1] / sum) * dryVol;
+            const aggM3 = (config.ratio[2] / sum) * dryVol;
+            const water = cementKg * config.wc;
+
+            globalResults.concrete = { cementBags, sandM3, aggM3, water };
+
+            document.getElementById('concrete-results').innerHTML = `
+                <div class="result-item result-highlight"><div class="result-label">Cement Bags</div><div class="result-value">${cementBags.toFixed(2)}</div></div>
+                <div class="result-item"><div class="result-label">Cement Mass</div><div class="result-value">${cementKg.toFixed(1)} kg</div></div>
+                <div class="result-item"><div class="result-label">Fine Sand</div><div class="result-value">${sandM3.toFixed(2)} m³</div></div>
+                <div class="result-item"><div class="result-label">Coarse Aggregate</div><div class="result-value">${aggM3.toFixed(2)} m³</div></div>
+                <div class="result-item result-highlight"><div class="result-label">Total Water</div><div class="result-value">${water.toFixed(1)} L</div></div>
+            `;
+        }
+
+        function runSteel() {
+            const member = document.getElementById('steel-member').value;
+            const vol = parseFloat(document.getElementById('steel-vol').value);
+            const mode = document.getElementById('steel-pct').value;
+            if (!vol || vol <= 0) return;
+
+            const bounds = STEEL_RANGES[member];
+            let pct = (bounds.min + bounds.max) / 2;
+            if (mode === 'min') pct = bounds.min;
+            if (mode === 'max') pct = bounds.max;
+
+            const weightKg = pct * vol * 7850;
+            globalResults.steel = { weightKg };
+
+            document.getElementById('steel-results').innerHTML = `
+                <div class="result-item result-highlight"><div class="result-label">Steel Weight</div><div class="result-value">${weightKg.toFixed(1)} kg</div></div>
+                <div class="result-item"><div class="result-label">Metric Tons</div><div class="result-value">${(weightKg/1000).toFixed(3)} MT</div></div>
+            `;
+        }
+
+        function runBrick() {
+            const type = document.getElementById('brick-type').value;
+            const ratioStr = document.getElementById('mortar-ratio').value;
+            const l = parseFloat(document.getElementById('brick-l').value);
+            const w = parseFloat(document.getElementById('brick-w').value);
+            const h = parseFloat(document.getElementById('brick-h').value);
+            if (!l || !w || !h) return;
+
+            const wallVol = l * w * h;
+            let bL = 0.19, bW = 0.09, bH = 0.09;
+            if (type === 'Traditional') { bL = 0.23; bW = 0.115; bH = 0.075; }
+
+            const brickVolWithMortar = (bL + 0.01) * (bW + 0.01) * (bH + 0.01);
+            const totalBricks = Math.ceil((wallVol / brickVolWithMortar) * 1.05);
+
+            globalResults.brick = { totalBricks };
+
+            document.getElementById('brick-results').innerHTML = `
+                <div class="result-item result-highlight"><div class="result-label">Bricks Needed</div><div class="result-value">${totalBricks} Nos.</div></div>
+                <div class="result-item"><div class="result-label">Wall Volume</div><div class="result-value">${wallVol.toFixed(2)} m³</div></div>
+            `;
+        }
+
+        function updateManifest() {
+            const tbody = document.getElementById('manifest-table-body');
+            let rowsHtml = '';
+
+            if (globalResults.concrete) {
+                rowsHtml += `<tr><td>Cement (Concrete Elements)</td><td>${globalResults.concrete.cementBags.toFixed(1)} Bags</td></tr>`;
+                rowsHtml += `<tr><td>Fine Sand Matrix</td><td>${globalResults.concrete.sandM3.toFixed(2)} m³</td></tr>`;
+                rowsHtml += `<tr><td>Coarse Aggregate</td><td>${globalResults.concrete.aggM3.toFixed(2)} m³</td></tr>`;
+            }
+            if (globalResults.steel) {
+                rowsHtml += `<tr><td>Structural Reinforcement Steel</td><td>${globalResults.steel.weightKg.toFixed(1)} kg</td></tr>`;
+            }
+            if (globalResults.brick) {
+                rowsHtml += `<tr><td>Masonry Structural Brick Units</td><td>${globalResults.brick.totalBricks} Units</td></tr>`;
+            }
+
+            if (rowsHtml === '') {
+                tbody.innerHTML = `<tr><td colspan="2" style="text-align:center; color:#6c757d;">No active calculations run yet.</td></tr>`;
+            } else {
+                tbody.innerHTML = rowsHtml;
+            }
+        }
+    </script>
+</body>
+</html>
